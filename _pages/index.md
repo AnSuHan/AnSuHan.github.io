@@ -11,6 +11,7 @@ author_profile: false
 
 - **[태비넷 (Tabinet)](/tabinet/)** — 열려 있는 탭을 이름 붙인 그룹으로 저장하고 한 번에 되살리는 Chrome 확장
 - **[슬리더링크 (Slitherlink)](/slitherlink/)** — 규칙에 맞게 선을 이어 하나의 고리를 만드는 퍼즐 게임 (Android)
+- **[ash-update](/ash-update/)** — 개발자가 자기 앱을 스토어에 올리고 AdMob 설정을 관리하는 명령줄 도구
 - **KeyFlux** — 등록한 단축어를 지정한 문장으로 바꿔 주는 Windows 도구
   ([GitHub 릴리스](https://github.com/AnSuHan/KeyFlux/releases))
 

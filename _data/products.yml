@@ -39,7 +39,7 @@ slitherlink:
   contact: "glorygem195@gmail.com"
   effective: "2026-09-01"
   accounts: true          # 이메일 로그인 → 계정 삭제 페이지 필수
-  ads: "planned"          # 도입 시 방침·데이터 보안 설문 함께 갱신
+  ads: "admob"            # 2026-12-02 힌트 보상형 광고 도입(방침 갱신). Play 데이터 보안 설문도 광고 ID 항목 갱신 필요
   collects:
     - item_ko: "이메일 주소"
       item_en: "Email address"
