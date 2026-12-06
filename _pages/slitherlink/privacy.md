@@ -26,6 +26,7 @@ Package: `slitherlink.com.puzzle.glorygem.slitherlink_project`
 | Puzzle progress | Restore your progress on any device you sign in to | Only if you sign up |
 | App usage data | Understand which screens and features are used, so the app can be improved | Always, while the app runs |
 | Advertising data (advertising ID, device and app information, IP address, ad interactions) | Show a rewarded ad before a hint, and measure it | Only when you ask for a hint on Android or iOS |
+| Crash reports (error details and stack trace, device model, OS and app version, installation identifier) | Find and fix crashes | Only when the Android or iOS app crashes or hits an error |
 
 Settings and cached progress are kept on your device only and are never uploaded. You can play without an
 account; in that case no email address or progress is stored on a server.
@@ -40,12 +41,13 @@ The app uses Google Firebase.
 | Google LLC (Cloud Firestore) | Storing progress |
 | Google LLC (Firebase Analytics) | Usage statistics |
 | Google LLC (Google AdMob) | Rewarded ads shown before a hint |
+| Google LLC (Firebase Crashlytics) | Crash reports |
 
 We do not sell or share your data with anyone else.
 
 ### Advertising
 
-On Android and iOS, the app shows a rewarded ad (Google AdMob) when you ask for a hint. To serve and measure the ad, Google collects the data listed above under its own policy ([How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites)). Ads may be personalised. You can reset your advertising ID or opt out of ad personalisation in your device settings (Android: Settings › Google › Ads; iOS: Settings › Privacy & Security › Tracking). Ads are not shown on the web or desktop versions. If an ad cannot be loaded, the hint is shown without one.
+On Android and iOS, the app shows a rewarded ad (Google AdMob) when you ask for a hint. To serve and measure the ad, Google collects the data listed above under its own policy ([How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites)). Ads may be personalised. You can reset your advertising ID or opt out of ad personalisation in your device settings (Android: Settings › Google › Ads; iOS: Settings › Privacy & Security › Tracking). Ads are not shown on the web or desktop versions. In the EEA, the UK and other regions where consent is required, the app first asks for your consent through Google's consent form; you can change it later under Settings › Privacy › Ad privacy settings, and if you do not consent, hints are given without ads. If an ad cannot be loaded, the hint is shown without one.
 
 ## 3. International transfer
 
@@ -55,8 +57,8 @@ To provide the services above, your data may be transferred outside the Republic
 |---|---|
 | Recipient | Google LLC (operator of Firebase) |
 | Countries | The United States and other countries where Google operates data centres |
-| Data transferred | Email address, account identifier, puzzle progress, app usage data, advertising data |
-| Purpose | Account authentication, saving and restoring progress, usage statistics, showing ads |
+| Data transferred | Email address, account identifier, puzzle progress, app usage data, advertising data, crash reports |
+| Purpose | Account authentication, saving and restoring progress, usage statistics, showing ads, crash analysis |
 | Method | Transferred over encrypted connections while you use the app |
 | Retention | Until you delete your account (usage statistics: Firebase's default retention period) |
 

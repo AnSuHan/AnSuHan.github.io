@@ -17,6 +17,6 @@ author_profile: false
 ## 문서
 
 - [개인정보처리방침 (English)](/slitherlink/privacy/) · [한국어](/slitherlink/privacy/ko/)
-- [이용약관](/slitherlink/terms/)
+- [이용약관 (English)](/slitherlink/terms/) · [한국어](/slitherlink/terms/ko/)
 - [계정 및 데이터 삭제](/slitherlink/account-deletion/)
 - [지원](/slitherlink/support/)
