@@ -66,10 +66,19 @@ slitherlink:
 
 keyflux:
   name: "KeyFlux"
+  name_en: "KeyFlux"
   kind: "windows-desktop"
   repo: "https://github.com/AnSuHan/KeyFlux"
   contact: "glorygem195@gmail.com"
+  effective: "2026-12-24"
   collects: "none"
+  network: "none"         # 네트워크 연결 없음 (main.py import 확인, v1.0.9)
+  keystrokes: "메모리에서만 처리. 설정의 디버그 로그를 켜면 keyflux_debug.log 에 로컬 기록(기본 꺼짐)"
+  local_only: "규칙·설정·변수 (%USERPROFILE%\\.keyflux_*.json, 또는 exe 옆 rules.json)"
+  store_urls:             # Microsoft Store Partner Center 에 넣는 주소
+    privacy: "https://ansuhan.github.io/keyflux/privacy/"
+    support: "https://ansuhan.github.io/keyflux/support/"
+    terms: "https://ansuhan.github.io/keyflux/terms/"
 
 support:
   contact: "glorygem195@gmail.com"

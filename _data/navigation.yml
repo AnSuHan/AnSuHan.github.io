@@ -4,5 +4,7 @@ main:
     url: /tabinet/
   - title: "슬리더링크"
     url: /slitherlink/
+  - title: "KeyFlux"
+    url: /keyflux/
   - title: "문의"
     url: /legal/contact/
