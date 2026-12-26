@@ -11,7 +11,7 @@ page.product 가 있으면 그 제품 색(_data/catalog.yml)을 --p / --p-ink / 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   {% include seo.html %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="{{ layout.body_class }}{% if product.dark %} product-dark{% endif %}"{% if product %} style="--p: {{ product.color }}; --p-ink: {{ product.ink }}; --p-light: {{ product.light }};"{% endif %}>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
