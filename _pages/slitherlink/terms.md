@@ -1,7 +1,7 @@
 ---
 title: "Slitherlink Terms of Service"
 permalink: /slitherlink/terms/
-layout: single
+layout: doc
 author_profile: false
 product: slitherlink
 lang: en

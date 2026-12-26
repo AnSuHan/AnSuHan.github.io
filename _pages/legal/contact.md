@@ -1,7 +1,7 @@
 ---
 title: "개발자 정보"
 permalink: /legal/contact/
-layout: single
+layout: doc
 author_profile: false
 updated: "2026-09-01"
 ---

@@ -1,0 +1,41 @@
+---
+layout: site
+body_class: page-home
+---
+{%- comment -%}
+첫 화면 — 소개 문장(페이지 본문), 제품 카드(_data/catalog.yml), 문의.
+{%- endcomment -%}
+<section class="wrap hero">
+  {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow | escape }}</p>{% endif %}
+  <h1 class="hero__title">{{ page.title }}</h1>
+  <div class="hero__lead">{{ content }}</div>
+</section>
+
+<section class="wrap section" aria-labelledby="products-title">
+  <h2 id="products-title" class="section__title">제품</h2>
+  <div class="product-grid">
+    {%- for key in site.data.catalog.order -%}
+    {%- assign p = site.data.catalog.items[key] -%}
+    <article class="product-card" style="--accent: {{ p.color }}; --tint: {{ p.tint }};">
+      <div class="product-card__head">
+        <span class="icon-tile">{% include site/icon.html name=p.icon %}</span>
+        <div class="product-card__id">
+          <span class="badge">{{ p.kind }}</span>
+          <h3 class="product-card__name">
+            <a href="{{ p.url | relative_url }}">{{ p.name }}{% if p.name_en != p.name %} <span class="name-en">{{ p.name_en }}</span>{% endif %}</a>
+          </h3>
+        </div>
+      </div>
+      <p class="product-card__summary">{{ p.summary }}</p>
+      <ul class="chips" aria-label="{{ p.name }} 문서">
+        {%- for d in p.docs -%}
+          {%- assign first = d.url | default: d.links[0].url -%}
+          <li><a class="chip" href="{{ first | relative_url }}">{{ d.short | default: d.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% include site/contact.html note=page.contact_note %}

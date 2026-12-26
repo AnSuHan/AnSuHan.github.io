@@ -1,7 +1,8 @@
 ---
 title: "슬리더링크 (Slitherlink)"
 permalink: /slitherlink/
-layout: single
+layout: product
+product: slitherlink
 author_profile: false
 ---
 
@@ -13,10 +14,3 @@ author_profile: false
 - 여러 난이도와 판 크기
 - 계정으로 진행 상황 저장 — 기기를 바꿔도 이어서
 - 한국어·영어 지원
-
-## 문서
-
-- [개인정보처리방침 (English)](/slitherlink/privacy/) · [한국어](/slitherlink/privacy/ko/)
-- [이용약관 (English)](/slitherlink/terms/) · [한국어](/slitherlink/terms/ko/)
-- [계정 및 데이터 삭제](/slitherlink/account-deletion/)
-- [지원](/slitherlink/support/)

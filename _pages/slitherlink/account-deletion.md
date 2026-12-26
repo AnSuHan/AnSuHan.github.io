@@ -1,7 +1,7 @@
 ---
 title: "계정 및 데이터 삭제 · Account & Data Deletion"
 permalink: /slitherlink/account-deletion/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: slitherlink

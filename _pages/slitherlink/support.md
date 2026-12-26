@@ -1,7 +1,7 @@
 ---
 title: "슬리더링크 지원"
 permalink: /slitherlink/support/
-layout: single
+layout: doc
 author_profile: false
 product: slitherlink
 lang: ko

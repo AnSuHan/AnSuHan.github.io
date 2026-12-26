@@ -1,0 +1,64 @@
+---
+layout: site
+body_class: page-product
+---
+{%- comment -%}
+제품 소개 페이지. front matter: product(_data/catalog.yml 키), actions(머리 버튼 목록), contact_note.
+본문의 첫 ## 제목 앞부분은 머리의 소개 문장으로, 나머지는 아래 본문으로 들어간다.
+문서 목록은 catalog.yml 의 docs 에서 만든다.
+{%- endcomment -%}
+{%- assign p = site.data.catalog.items[page.product] -%}
+{%- assign parts = content | split: '<h2' -%}
+
+<section class="product-hero">
+  <div class="wrap product-hero__inner">
+    <nav class="crumbs" aria-label="경로">
+      <a href="{{ '/' | relative_url }}">제품</a><span aria-hidden="true">/</span><span aria-current="page">{{ p.name }}</span>
+    </nav>
+    <div class="product-hero__id">
+      <span class="icon-tile icon-tile--lg">{% include site/icon.html name=p.icon px=36 %}</span>
+      <div>
+        <span class="badge">{{ p.kind }}</span>
+        <h1 class="product-hero__title">{{ p.name }}{% if p.name_en != p.name %} <span class="name-en">{{ p.name_en }}</span>{% endif %}</h1>
+      </div>
+    </div>
+    <div class="product-hero__lead">{{ parts[0] }}</div>
+    {%- if page.actions -%}
+    <div class="actions">
+      {%- for a in page.actions -%}
+        <a class="btn {% if forloop.first %}btn--dark{% else %}btn--outline{% endif %}" href="{{ a.url | relative_url }}">{% if a.icon %}{% include site/icon.html name=a.icon px=18 %}{% endif %}{{ a.label }}</a>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if parts.size > 1 -%}
+<div class="wrap section prose product-body">
+  {%- for part in parts offset: 1 -%}<h2{{ part }}{%- endfor -%}
+</div>
+{%- endif -%}
+
+<section class="wrap section" aria-labelledby="docs-title">
+  <h2 id="docs-title" class="section__title">문서</h2>
+  <div class="doc-grid">
+    {%- for d in p.docs -%}
+      {%- assign icon = "file" -%}
+      {%- if d.title contains "개인정보" -%}{%- assign icon = "shield" -%}
+      {%- elsif d.title contains "삭제" -%}{%- assign icon = "trash" -%}
+      {%- elsif d.title contains "지원" -%}{%- assign icon = "help" -%}{%- endif -%}
+      <div class="doc-card">
+        <h3 class="doc-card__title">{% include site/icon.html name=icon px=22 %}
+          {%- if d.url %}<a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif -%}
+        </h3>
+        {%- if d.links -%}
+        <div class="doc-card__links">
+          {%- for l in d.links -%}<a class="pill" href="{{ l.url | relative_url }}">{{ l.label }}</a>{%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% include site/contact.html note=page.contact_note %}

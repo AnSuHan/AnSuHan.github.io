@@ -1,7 +1,7 @@
 ---
 title: "태비넷 지원"
 permalink: /tabinet/support/
-layout: single
+layout: doc
 author_profile: false
 product: tabinet
 lang: ko

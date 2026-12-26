@@ -1,7 +1,7 @@
 ---
 title: "KeyFlux 지원"
 permalink: /keyflux/support/
-layout: single
+layout: doc
 author_profile: false
 product: keyflux
 lang: ko

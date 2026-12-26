@@ -1,0 +1,42 @@
+---
+layout: site
+body_class: page-doc
+---
+{%- comment -%}
+정책·지원 문서. front matter: product, lang, effective_date, updated, alt_lang, alt_lang_label, toc.
+본문 안의 doc-meta 인클루드는 이 틀에서는 아무것도 내지 않고, 같은 정보를 제목 아래에 보여 준다.
+{%- endcomment -%}
+{%- assign p = site.data.catalog.items[page.product] -%}
+<div class="wrap doc">
+  {%- if p -%}
+  <a class="back-chip" href="{{ p.url | relative_url }}">{% include site/icon.html name="back" px=16 %}{% if page.lang == "en" %}{{ p.name_en }}{% else %}{{ p.name }}{% endif %}</a>
+  {%- endif -%}
+  <h1 class="doc__title">{{ page.title }}</h1>
+
+  {%- if page.effective_date or page.updated or page.alt_lang -%}
+  <div class="doc__meta">
+    {%- if page.effective_date %}<span class="meta-pill"><strong>시행일</strong> {{ page.effective_date }}</span>{% endif -%}
+    {%- if page.updated %}<span class="meta-pill"><strong>최종 수정</strong> {{ page.updated }}</span>{% endif -%}
+    {%- if page.alt_lang -%}
+    <span class="lang-switch" role="group" aria-label="언어 · Language">
+      <span class="lang-switch__current" aria-current="true">{% if page.lang == "en" %}English{% else %}한국어{% endif %}</span>
+      <a href="{{ page.alt_lang | relative_url }}" lang="{% if page.lang == 'en' %}ko{% else %}en{% endif %}">{{ page.alt_lang_label | default: "다른 언어" }}</a>
+    </span>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+
+  <div class="doc__grid{% if page.toc %} doc__grid--toc{% endif %}">
+    <article class="doc__body prose">
+      {{ content }}
+    </article>
+    {%- if page.toc -%}
+    <aside class="doc__aside">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="toc__title">{% if page.lang == "en" %}On this page{% else %}목차{% endif %}</p>
+        {% include toc.html sanitize=true html=content h_min=2 h_max=2 class="toc__list" skip_no_ids=true %}
+      </nav>
+    </aside>
+    {%- endif -%}
+  </div>
+</div>

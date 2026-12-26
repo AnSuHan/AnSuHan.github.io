@@ -1,0 +1,88 @@
+# 화면 표시용 제품 정보 — 첫 화면 카드, 제품 페이지 머리, 문서 목록이 여기서 읽는다.
+# 연락처·권한·수집 항목 같은 사실은 products.yml 에 둔다.
+#
+# 키는 페이지 front matter 의 product 값과 같다.
+# docs: 문서 하나에 url 하나면 url, 언어가 둘이면 links 에 둘 다 적는다.
+#       short 는 첫 화면 칩에 쓰는 짧은 이름(없으면 title).
+
+order: [tabinet, slitherlink, ash-update, keyflux]
+
+items:
+  tabinet:
+    name: "태비넷"
+    name_en: "Tabinet"
+    url: /tabinet/
+    kind: "Chrome 확장"
+    summary: "열려 있는 탭을 이름 붙인 그룹으로 저장하고 한 번에 되살리는 Chrome 확장"
+    icon: tabs
+    color: "#2F5BEA"
+    tint: "#E8EEFF"
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /tabinet/privacy/ }
+          - { label: "한국어", url: /tabinet/privacy/ko/ }
+      - title: "이용약관"
+        url: /tabinet/terms/
+      - title: "지원"
+        url: /tabinet/support/
+
+  slitherlink:
+    name: "슬리더링크"
+    name_en: "Slitherlink"
+    url: /slitherlink/
+    kind: "Android 앱"
+    summary: "규칙에 맞게 선을 이어 하나의 고리를 만드는 퍼즐 게임 (Android)"
+    icon: loop
+    color: "#1F7A4D"
+    tint: "#E3F4EA"
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /slitherlink/privacy/ }
+          - { label: "한국어", url: /slitherlink/privacy/ko/ }
+      - title: "이용약관"
+        links:
+          - { label: "English", url: /slitherlink/terms/ }
+          - { label: "한국어", url: /slitherlink/terms/ko/ }
+      - title: "계정 및 데이터 삭제"
+        short: "계정 삭제"
+        url: /slitherlink/account-deletion/
+      - title: "지원"
+        url: /slitherlink/support/
+
+  ash-update:
+    name: "ash-update"
+    name_en: "ash-update"
+    url: /ash-update/
+    kind: "명령줄 도구"
+    summary: "개발자가 자기 앱을 스토어에 올리고 AdMob 설정을 관리하는 명령줄 도구"
+    icon: terminal
+    color: "#6B46C1"
+    tint: "#EFE8FB"
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /ash-update/privacy/ }
+          - { label: "한국어", url: /ash-update/privacy/ko/ }
+
+  keyflux:
+    name: "KeyFlux"
+    name_en: "KeyFlux"
+    url: /keyflux/
+    kind: "Windows 프로그램"
+    summary: "등록한 단축어를 지정한 문장으로 바꿔 주는 Windows 도구"
+    icon: keyboard
+    color: "#A84E08"
+    tint: "#FDEEDC"
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /keyflux/privacy/ }
+          - { label: "한국어", url: /keyflux/privacy/ko/ }
+      - title: "이용약관"
+        links:
+          - { label: "English", url: /keyflux/terms/ }
+          - { label: "한국어", url: /keyflux/terms/ko/ }
+      - title: "지원"
+        url: /keyflux/support/

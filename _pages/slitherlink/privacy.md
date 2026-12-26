@@ -1,7 +1,7 @@
 ---
 title: "Slitherlink Privacy Policy"
 permalink: /slitherlink/privacy/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: slitherlink

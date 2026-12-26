@@ -1,0 +1,46 @@
+<!doctype html>
+{%- comment -%}
+사이트 공통 틀 — 머리(메뉴), 본문, 바닥. 스타일은 assets/css/site.scss.
+page.product 가 있으면 그 제품 색(_data/catalog.yml)을 --accent / --tint 로 쓴다.
+{%- endcomment -%}
+{%- assign product = site.data.catalog.items[page.product] -%}
+<html lang="{{ page.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body class="{{ layout.body_class }}"{% if product %} style="--accent: {{ product.color }}; --tint: {{ product.tint }};"{% endif %}>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand__name">{{ site.title }}</span>
+        {% if site.subtitle %}<span class="brand__sub">{{ site.subtitle }}</span>{% endif %}
+      </a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        {%- for link in site.data.navigation.main -%}
+          {%- assign current = false -%}
+          {%- assign head = page.url | slice: 0, link.url.size -%}
+          {%- if head == link.url -%}{%- assign current = true -%}{%- endif -%}
+          <a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }}</span>
+      <a href="{{ '/legal/contact/' | relative_url }}">개발자 정보</a>
+    </div>
+  </footer>
+</body>
+</html>

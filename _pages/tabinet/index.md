@@ -1,7 +1,8 @@
 ---
 title: "태비넷 (Tabinet)"
 permalink: /tabinet/
-layout: single
+layout: product
+product: tabinet
 author_profile: false
 ---
 
@@ -14,9 +15,3 @@ author_profile: false
 - 워크스페이스 전환 — 이전 묶음은 접히고, 돌아오면 그대로
 - JSON 으로 내보내기·불러오기
 - 기기 간 동기화(선택) — 크롬 계정 동기화 사용
-
-## 문서
-
-- [개인정보처리방침 (English)](/tabinet/privacy/) · [한국어](/tabinet/privacy/ko/)
-- [이용약관](/tabinet/terms/)
-- [지원](/tabinet/support/)

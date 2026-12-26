@@ -1,7 +1,7 @@
 ---
 title: "슬리더링크 이용약관"
 permalink: /slitherlink/terms/ko/
-layout: single
+layout: doc
 author_profile: false
 product: slitherlink
 lang: ko

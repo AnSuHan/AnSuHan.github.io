@@ -1,7 +1,7 @@
 ---
 title: "Tabinet Privacy Policy"
 permalink: /tabinet/privacy/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: tabinet
