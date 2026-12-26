@@ -1,7 +1,7 @@
 ---
 title: "KeyFlux 이용약관"
 permalink: /keyflux/terms/ko/
-layout: single
+layout: doc
 author_profile: false
 product: keyflux
 lang: ko

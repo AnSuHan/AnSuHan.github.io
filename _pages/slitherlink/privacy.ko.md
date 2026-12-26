@@ -1,7 +1,7 @@
 ---
 title: "슬리더링크 개인정보처리방침"
 permalink: /slitherlink/privacy/ko/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: slitherlink

@@ -1,7 +1,8 @@
 ---
 title: "ash-update"
 permalink: /ash-update/
-layout: single
+layout: product
+product: ash-update
 author_profile: false
 ---
 
@@ -20,8 +21,3 @@ author_profile: false
 AdMob 기능을 쓸 때만 Google 로그인을 요청합니다. 요청하는 권한은 AdMob 데이터 보기(`admob.readonly`)와
 AdMob 수익 창출 설정의 조회·생성(`admob.monetization`) 두 가지이며, 로그인한 개발자 본인의 AdMob 계정을
 관리하는 데에만 씁니다. 자세한 내용은 개인정보처리방침을 보세요.
-
-## 문서
-
-- [개인정보처리방침 (English)](/ash-update/privacy/) · [한국어](/ash-update/privacy/ko/)
-- 문의: glorygem195@gmail.com

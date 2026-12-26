@@ -1,7 +1,7 @@
 ---
 title: "KeyFlux 개인정보처리방침"
 permalink: /keyflux/privacy/ko/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: keyflux

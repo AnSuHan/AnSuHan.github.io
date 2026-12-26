@@ -1,9 +1,10 @@
 ---
 title: "ash-update Privacy Policy"
 permalink: /ash-update/privacy/
-layout: single
+layout: doc
 author_profile: false
 toc: true
+product: ash-update
 lang: en
 alt_lang: /ash-update/privacy/ko/
 alt_lang_label: "한국어"

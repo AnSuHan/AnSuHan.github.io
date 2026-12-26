@@ -1,0 +1,97 @@
+# 화면 표시용 제품 정보 — 첫 화면 제품 목록, 제품 페이지, 문서 목록이 여기서 읽는다.
+# 연락처·권한·수집 항목 같은 사실은 products.yml 에 둔다.
+#
+# 키는 페이지 front matter 의 product 값과 같다.
+# docs: 문서 하나에 url 하나면 url, 언어가 둘이면 links 에 둘 다 적는다.
+# color: 제품 블록 바탕색, ink: 그 위 글자색, light: 어두운 바탕 위에서 쓰는 밝은 제품색.
+# dark: 판 색이 어두우면 true(밝은 제품색으로 강조). wide: 첫 화면에서 넓은 칸(12칸 중 7칸)을 차지하면 true. art: 블록 그림(_includes/site/art.html).
+
+order: [tabinet, slitherlink, ash-update, keyflux]
+
+items:
+  tabinet:
+    name: "태비넷"
+    name_en: "Tabinet"
+    url: /tabinet/
+    kind: "Chrome 확장"
+    summary: "열려 있는 탭을 이름 붙인 그룹으로 저장하고 한 번에 되살리는 Chrome 확장"
+    color: "#3B63F6"
+    ink: "#FFFFFF"
+    light: "#9DB4FF"
+    wide: true
+    art: tabs
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /tabinet/privacy/ }
+          - { label: "한국어", url: /tabinet/privacy/ko/ }
+      - title: "이용약관"
+        url: /tabinet/terms/
+      - title: "지원"
+        url: /tabinet/support/
+
+  slitherlink:
+    name: "슬리더링크"
+    name_en: "Slitherlink"
+    url: /slitherlink/
+    kind: "Android 앱"
+    summary: "규칙에 맞게 선을 이어 하나의 고리를 만드는 퍼즐 게임 (Android)"
+    color: "#13804E"
+    ink: "#FFFFFF"
+    light: "#7ED6A7"
+    wide: false
+    art: loop
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /slitherlink/privacy/ }
+          - { label: "한국어", url: /slitherlink/privacy/ko/ }
+      - title: "이용약관"
+        links:
+          - { label: "English", url: /slitherlink/terms/ }
+          - { label: "한국어", url: /slitherlink/terms/ko/ }
+      - title: "계정 및 데이터 삭제"
+        url: /slitherlink/account-deletion/
+      - title: "지원"
+        url: /slitherlink/support/
+
+  ash-update:
+    name: "ash-update"
+    name_en: "ash-update"
+    url: /ash-update/
+    kind: "명령줄 도구"
+    summary: "개발자가 자기 앱을 스토어에 올리고 AdMob 설정을 관리하는 명령줄 도구"
+    color: "#1C1F26"
+    ink: "#ECEAE4"
+    light: "#B9A7FF"
+    dark: true
+    wide: false
+    art: terminal
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /ash-update/privacy/ }
+          - { label: "한국어", url: /ash-update/privacy/ko/ }
+
+  keyflux:
+    name: "KeyFlux"
+    name_en: "KeyFlux"
+    url: /keyflux/
+    kind: "Windows 프로그램"
+    summary: "등록한 단축어를 지정한 문장으로 바꿔 주는 Windows 도구"
+    color: "#F2762E"
+    ink: "#1A0E05"
+    light: "#FFB283"
+    wide: true
+    art: keys
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /keyflux/privacy/ }
+          - { label: "한국어", url: /keyflux/privacy/ko/ }
+      - title: "이용약관"
+        links:
+          - { label: "English", url: /keyflux/terms/ }
+          - { label: "한국어", url: /keyflux/terms/ko/ }
+      - title: "지원"
+        url: /keyflux/support/

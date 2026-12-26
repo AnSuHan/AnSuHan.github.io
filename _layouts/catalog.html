@@ -1,0 +1,35 @@
+---
+layout: site
+body_class: page-home
+---
+{%- comment -%}
+첫 화면 — 큰 제목과 소개 문장(페이지 본문), 제품 블록(_data/catalog.yml), 문의.
+{%- endcomment -%}
+<section class="intro">
+  <h1 class="intro__title">{{ page.title }}</h1>
+  <div class="intro__lead">{{ content }}</div>
+</section>
+
+<h2 class="visually-hidden">제품</h2>
+<div class="tiles">
+  {%- for key in site.data.catalog.order -%}
+  {%- assign p = site.data.catalog.items[key] -%}
+  <article class="tile{% if p.wide %} tile--wide{% endif %}{% if p.dark %} tile--dark{% endif %}" style="--p: {{ p.color }}; --p-ink: {{ p.ink }}; --p-light: {{ p.light }};">
+    {% include site/art.html name=p.art %}
+    <div class="tile__top">
+      <span class="tile__kind">{{ p.kind }}</span>
+      <h3 class="tile__name"><a href="{{ p.url | relative_url }}">{{ p.name }}</a></h3>
+    </div>
+    <div class="tile__bottom">
+      <p class="tile__summary">{{ p.summary }}</p>
+      <ul class="tile__docs" aria-label="{{ p.name }} 문서">
+        {%- for d in p.docs -%}
+          <li><a href="{{ d.url | default: d.links[0].url | relative_url }}">{{ d.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </article>
+  {%- endfor -%}
+</div>
+
+{% include site/contact.html %}

@@ -1,7 +1,7 @@
 ---
 title: "KeyFlux Privacy Policy"
 permalink: /keyflux/privacy/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: keyflux

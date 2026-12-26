@@ -1,7 +1,7 @@
 ---
 title: "태비넷 이용약관"
 permalink: /tabinet/terms/
-layout: single
+layout: doc
 author_profile: false
 product: tabinet
 lang: ko

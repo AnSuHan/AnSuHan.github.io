@@ -1,7 +1,7 @@
 ---
 title: "KeyFlux Terms of Use"
 permalink: /keyflux/terms/
-layout: single
+layout: doc
 author_profile: false
 product: keyflux
 lang: en

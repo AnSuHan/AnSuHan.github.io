@@ -1,7 +1,7 @@
 ---
 title: "태비넷 개인정보처리방침"
 permalink: /tabinet/privacy/ko/
-layout: single
+layout: doc
 author_profile: false
 toc: true
 product: tabinet

@@ -1,9 +1,10 @@
 ---
 title: "ash-update 개인정보처리방침"
 permalink: /ash-update/privacy/ko/
-layout: single
+layout: doc
 author_profile: false
 toc: true
+product: ash-update
 lang: ko
 alt_lang: /ash-update/privacy/
 alt_lang_label: "English"

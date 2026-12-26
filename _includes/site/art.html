@@ -1,0 +1,16 @@
+{%- comment -%}
+제품 블록의 장식 그림. include.name(_data/catalog.yml 의 art)으로 고른다. 화면 읽기 프로그램에는 숨긴다.
+슬리더링크 그림의 숫자는 그려진 고리와 맞춘 실제 퍼즐 단서다.
+{%- endcomment -%}
+<div class="art art--{{ include.name }}" aria-hidden="true">
+{%- case include.name -%}
+{%- when "tabs" -%}
+<svg viewBox="0 0 300 190" width="300" height="190"><path d="M40 60h70l12-24h70l12 24h76v150H40z" fill="currentColor" opacity=".18"/><path d="M20 90h60l12-24h70l12 24h96v120H20z" fill="currentColor" opacity=".28"/><path d="M0 120h60l12-24h80l12 24h116v90H0z" fill="currentColor"/><rect x="22" y="142" width="96" height="10" rx="5" fill="var(--p)" opacity=".5"/><rect x="22" y="162" width="150" height="10" rx="5" fill="var(--p)" opacity=".3"/></svg>
+{%- when "loop" -%}
+<svg viewBox="0 0 160 160" width="180" height="180"><g fill="currentColor" opacity=".55"><circle cx="20" cy="20" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="100" cy="20" r="3"/><circle cx="140" cy="20" r="3"/><circle cx="20" cy="60" r="3"/><circle cx="60" cy="60" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="140" cy="60" r="3"/><circle cx="20" cy="100" r="3"/><circle cx="60" cy="100" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="140" cy="100" r="3"/><circle cx="20" cy="140" r="3"/><circle cx="60" cy="140" r="3"/><circle cx="100" cy="140" r="3"/><circle cx="140" cy="140" r="3"/></g><path d="M20 20H100V100H60V60H20Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><g fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" text-anchor="middle"><text x="40" y="47">3</text><text x="120" y="47">1</text><text x="40" y="87">2</text><text x="80" y="87">3</text><text x="40" y="127">0</text></g></svg>
+{%- when "terminal" -%}
+<div class="term"><div class="term__bar"><span></span><span></span><span></span></div><div class="term__body">$ <span>ash-update</span> <i></i></div></div>
+{%- when "keys" -%}
+<div class="keys"><span class="key key--sym">;</span><span class="key"></span><span class="key"></span><span class="key key--soft"></span><span class="key key--dark">↵</span><span class="key key--soft"></span></div>
+{%- endcase -%}
+</div>

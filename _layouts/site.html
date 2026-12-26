@@ -1,0 +1,41 @@
+<!doctype html>
+{%- comment -%}
+사이트 공통 틀 — 머리(메뉴), 본문, 바닥. 스타일은 assets/css/site.scss.
+page.product 가 있으면 그 제품 색(_data/catalog.yml)을 --p / --p-ink / --p-light 로 쓴다.
+{%- endcomment -%}
+{%- assign product = site.data.catalog.items[page.product] -%}
+{%- assign email = site.data.products.support.contact -%}
+<html lang="{{ page.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {% include seo.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="{{ layout.body_class }}{% if product.dark %} product-dark{% endif %}"{% if product %} style="--p: {{ product.color }}; --p-ink: {{ product.ink }}; --p-light: {{ product.light }};"{% endif %}>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand__mark" aria-hidden="true">{{ site.title | slice: 0 }}</span>
+      <span class="brand__name">{{ site.title }}</span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      {%- for link in site.data.navigation.main -%}
+        {%- assign head = page.url | slice: 0, link.url.size -%}
+        <a href="{{ link.url | relative_url }}"{% if head == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} · <a href="mailto:{{ email }}">{{ email }}</a></span>
+    <a href="{{ '/legal/contact/' | relative_url }}">개발자 정보</a>
+  </footer>
+</body>
+</html>
