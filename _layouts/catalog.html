@@ -3,39 +3,37 @@ layout: site
 body_class: page-home
 ---
 {%- comment -%}
-첫 화면 — 소개 문장(페이지 본문), 제품 카드(_data/catalog.yml), 문의.
+첫 화면 — 소개 문장(페이지 본문), 번호 매긴 제품 목록(_data/catalog.yml), 문의.
+title_html 이 있으면 큰 제목을 그 줄바꿈대로 보여 준다.
 {%- endcomment -%}
-<section class="wrap hero">
-  {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow | escape }}</p>{% endif %}
-  <h1 class="hero__title">{{ page.title }}</h1>
-  <div class="hero__lead">{{ content }}</div>
+<section class="intro">
+  <h1 class="intro__title">{{ page.title_html | default: page.title }}</h1>
+  <div class="intro__lead">{{ content }}</div>
 </section>
 
-<section class="wrap section" aria-labelledby="products-title">
-  <h2 id="products-title" class="section__title">제품</h2>
-  <div class="product-grid">
+<section class="index" aria-labelledby="products-title">
+  <div class="index__head">
+    <h2 id="products-title">제품</h2>
+    <span class="mono" aria-hidden="true">이름 · 하는 일 · 문서</span>
+  </div>
+  <ol class="index__list">
     {%- for key in site.data.catalog.order -%}
     {%- assign p = site.data.catalog.items[key] -%}
-    <article class="product-card" style="--accent: {{ p.color }}; --tint: {{ p.tint }};">
-      <div class="product-card__head">
-        <span class="icon-tile">{% include site/icon.html name=p.icon %}</span>
-        <div class="product-card__id">
-          <span class="badge">{{ p.kind }}</span>
-          <h3 class="product-card__name">
-            <a href="{{ p.url | relative_url }}">{{ p.name }}{% if p.name_en != p.name %} <span class="name-en">{{ p.name_en }}</span>{% endif %}</a>
-          </h3>
-        </div>
+    <li class="entry" style="--product: {{ p.color }};">
+      <span class="entry__num mono" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+      <div class="entry__name">
+        <h3><a href="{{ p.url | relative_url }}">{{ p.name }}</a></h3>
+        <p class="mono"><span class="dot" aria-hidden="true"></span>{% if p.name_en != p.name %}{{ p.name_en }} · {% endif %}{{ p.kind }}</p>
       </div>
-      <p class="product-card__summary">{{ p.summary }}</p>
-      <ul class="chips" aria-label="{{ p.name }} 문서">
+      <p class="entry__summary">{{ p.summary }}</p>
+      <ul class="entry__docs" aria-label="{{ p.name }} 문서">
         {%- for d in p.docs -%}
-          {%- assign first = d.url | default: d.links[0].url -%}
-          <li><a class="chip" href="{{ first | relative_url }}">{{ d.short | default: d.title }}</a></li>
+          <li><a href="{{ d.url | default: d.links[0].url | relative_url }}">{{ d.title }}</a></li>
         {%- endfor -%}
       </ul>
-    </article>
+    </li>
     {%- endfor -%}
-  </div>
+  </ol>
 </section>
 
-{% include site/contact.html note=page.contact_note %}
+{% include site/contact.html %}

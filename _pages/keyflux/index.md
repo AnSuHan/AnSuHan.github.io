@@ -4,19 +4,17 @@ permalink: /keyflux/
 layout: product
 product: keyflux
 author_profile: false
-actions:
-  - label: "내려받기 (GitHub 릴리스)"
+facts:
+  - label: "내려받기"
+    text: "GitHub 릴리스"
     url: "https://github.com/AnSuHan/KeyFlux/releases"
-    icon: download
-  - label: "지원"
-    url: /keyflux/support/
 ---
 
 등록한 트리거(단어, `;` 단축어, 정규식)를 타이핑하면 **지정한 문장으로 바로 바꿔 주는** Windows 도구입니다.
 메모장·브라우저는 물론 PowerShell·cmd·Git Bash, VS Code 통합 터미널에서도 동작합니다.
 
 **Windows PC 전용** 프로그램이라 휴대폰에는 설치할 수 없습니다. Microsoft Store 등록을 준비하고 있습니다.
-{: .callout}
+{: .note}
 
 ## 주요 기능
 

@@ -1,16 +1,12 @@
 {%- comment -%}
-문의 띠. 주소는 _data/products.yml 의 support.contact 에서 읽는다. include.note 로 안내 문장을 바꿀 수 있다.
+문의 단락. 주소는 _data/products.yml 의 support.contact 에서 읽는다. include.note 로 안내 문장을 바꿀 수 있다.
 {%- endcomment -%}
 {%- assign email = site.data.products.support.contact -%}
-<section class="wrap section" aria-labelledby="contact-title">
-  <div class="contact-band">
-    <div class="contact-band__text">
-      <h2 id="contact-title">문의</h2>
-      <p>{{ include.note | default: "제품 문의, 버그 신고, 개인정보 관련 요청을 모두 아래 주소로 받습니다." }}</p>
-    </div>
-    <div class="contact-band__actions">
-      <a class="btn btn--light" href="mailto:{{ email }}">{% include site/icon.html name="mail" px=18 %}{{ email }}</a>
-      <a class="btn btn--ghost" href="{{ '/legal/contact/' | relative_url }}">개발자 정보</a>
-    </div>
+<section class="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="contact__label">문의</h2>
+  <div class="contact__body">
+    <p>{{ include.note | default: "제품 문의, 버그 신고, 개인정보 관련 요청을 모두 아래 주소로 받습니다." }}</p>
+    <a class="contact__email" href="mailto:{{ email }}">{{ email }}</a>
+    <a class="contact__more" href="{{ '/legal/contact/' | relative_url }}">개발자 정보 →</a>
   </div>
 </section>
