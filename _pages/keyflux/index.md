@@ -4,10 +4,11 @@ permalink: /keyflux/
 layout: product
 product: keyflux
 author_profile: false
-facts:
-  - label: "내려받기"
-    text: "GitHub 릴리스"
+actions:
+  - label: "내려받기 · GitHub 릴리스"
     url: "https://github.com/AnSuHan/KeyFlux/releases"
+  - label: "지원"
+    url: /keyflux/support/
 ---
 
 등록한 트리거(단어, `;` 단축어, 정규식)를 타이핑하면 **지정한 문장으로 바로 바꿔 주는** Windows 도구입니다.

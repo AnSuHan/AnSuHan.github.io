@@ -4,6 +4,9 @@ permalink: /slitherlink/
 layout: product
 product: slitherlink
 author_profile: false
+actions:
+  - label: "지원"
+    url: /slitherlink/support/
 ---
 
 점과 점 사이에 선을 이어 하나의 고리를 만드는 논리 퍼즐입니다. 숫자는 그 칸에 닿는 선의 개수를 뜻하고,

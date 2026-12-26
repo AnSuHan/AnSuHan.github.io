@@ -4,38 +4,32 @@ body_class: page-doc
 ---
 {%- comment -%}
 정책·지원 문서. front matter: product, lang, effective_date, updated, alt_lang, alt_lang_label, toc.
-본문 안의 doc-meta 인클루드는 이 틀에서는 아무것도 내지 않고, 같은 정보를 제목 아래 줄에 보여 준다.
+본문 안의 doc-meta 인클루드는 이 틀에서는 아무것도 내지 않고, 같은 정보를 제목 블록에 보여 준다.
 {%- endcomment -%}
 {%- assign p = site.data.catalog.items[page.product] -%}
-<div class="doc{% unless p or page.toc %} doc--solo{% endunless %}">
-  {%- if p or page.toc -%}
-  <aside class="doc__aside">
-    {%- if p -%}<a class="back mono" href="{{ p.url | relative_url }}">← {% if page.lang == "en" %}{{ p.name_en }}{% else %}{{ p.name }}{% endif %}</a>{%- endif -%}
-    {%- if page.toc -%}
-    <nav class="toc" aria-labelledby="toc-title">
-      <p id="toc-title" class="mono">{% if page.lang == "en" %}On this page{% else %}목차{% endif %}</p>
-      {% include toc.html sanitize=true html=content h_min=2 h_max=2 class="toc__list" skip_no_ids=true %}
-    </nav>
+<section class="doc-head{% unless p %} doc-head--plain{% endunless %}">
+  {%- if p -%}<a class="back" href="{{ p.url | relative_url }}">← {% if page.lang == "en" %}{{ p.name_en }}{% else %}{{ p.name }}{% endif %}</a>{%- endif -%}
+  <h1 class="doc-head__title">{{ page.title }}</h1>
+  <div class="doc-head__meta">
+    {%- if page.effective_date %}<span class="tag">시행일 {{ page.effective_date }}</span>{% endif -%}
+    {%- if page.updated %}<span class="tag">최종 수정 {{ page.updated }}</span>{% endif -%}
+    {%- if page.alt_lang -%}
+    <span class="lang">
+      <span class="lang__current">{% if page.lang == "en" %}English{% else %}한국어{% endif %}</span>
+      <a href="{{ page.alt_lang | relative_url }}" lang="{% if page.lang == 'en' %}ko{% else %}en{% endif %}">{{ page.alt_lang_label | default: "다른 언어" }}</a>
+    </span>
     {%- endif -%}
-  </aside>
-  {%- endif -%}
+  </div>
+</section>
 
-  <article class="doc__main">
-    <h1 class="doc__title">{{ page.title }}</h1>
-    <div class="doc__meta mono">
-      <span>
-        {%- if page.effective_date %}시행일 {{ page.effective_date }}{% endif -%}
-        {%- if page.effective_date and page.updated %} · {% endif -%}
-        {%- if page.updated %}최종 수정 {{ page.updated }}{% endif -%}
-      </span>
-      {%- if page.alt_lang -%}
-      <span class="lang">
-        <strong>{% if page.lang == "en" %}English{% else %}한국어{% endif %}</strong> / <a href="{{ page.alt_lang | relative_url }}" lang="{% if page.lang == 'en' %}ko{% else %}en{% endif %}">{{ page.alt_lang_label | default: "다른 언어" }}</a>
-      </span>
-      {%- endif -%}
-    </div>
-    <div class="prose">
-      {{ content }}
-    </div>
+<div class="doc-body">
+  <article class="panel prose">
+    {{ content }}
   </article>
+  {%- if page.toc -%}
+  <nav class="panel toc" aria-labelledby="toc-title">
+    <p id="toc-title" class="toc__title">{% if page.lang == "en" %}On this page{% else %}목차{% endif %}</p>
+    {% include toc.html sanitize=true html=content h_min=2 h_max=2 class="toc__list" skip_no_ids=true %}
+  </nav>
+  {%- endif -%}
 </div>

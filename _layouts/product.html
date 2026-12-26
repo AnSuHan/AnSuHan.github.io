@@ -3,39 +3,54 @@ layout: site
 body_class: page-product
 ---
 {%- comment -%}
-제품 소개 페이지. front matter: product(_data/catalog.yml 키), facts(옆 칸에 더 보여 줄 항목: label, text, url).
-본문의 첫 ## 제목 앞부분은 큰 소개 글로, 나머지는 그 아래로 들어간다.
-옆 칸의 종류·문서·문의는 catalog.yml 과 products.yml 에서 읽는다.
+제품 소개 페이지. front matter: product(_data/catalog.yml 키), actions(머리 버튼: label, url).
+본문의 첫 ## 제목 앞부분은 색 블록 안의 소개 글로 들어가고, {: .note} 를 단 문단은 그 아래 띠로 뺀다.
+나머지 본문은 아래 판에, 문서 목록은 catalog.yml 의 docs 에서 만든다.
 {%- endcomment -%}
 {%- assign p = site.data.catalog.items[page.product] -%}
-{%- assign num = "" -%}
-{%- for key in site.data.catalog.order -%}{%- if key == page.product -%}{%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}{%- endif -%}{%- endfor -%}
 {%- assign parts = content | split: '<h2' -%}
+{%- assign lead = parts[0] | split: '<p class="note">' -%}
 
-<section class="product-head">
-  <p class="crumbs mono"><a href="{{ '/' | relative_url }}">제품</a> / <span class="accent">{{ num }}</span></p>
-  <h1 class="product-head__title">{{ p.name }}<span class="dot dot--lg" aria-hidden="true"></span></h1>
-  {%- if p.name_en != p.name %}<p class="product-head__en mono">{{ p.name_en }}</p>{% endif -%}
+<section class="hero">
+  {% include site/art.html name=p.art %}
+  <nav class="crumbs" aria-label="경로"><a href="{{ '/' | relative_url }}">제품</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ p.name }}</span></nav>
+  <div class="hero__id">
+    <span class="hero__kind">{{ p.kind }}</span>
+    <h1 class="hero__title">{{ p.name }}</h1>
+    {%- if p.name_en != p.name %}<p class="hero__en">{{ p.name_en }}</p>{% endif -%}
+  </div>
+  <div class="hero__lead">{{ lead[0] }}</div>
+  {%- if page.actions -%}
+  <div class="hero__actions">
+    {%- for a in page.actions -%}
+      <a class="btn {% if forloop.first %}btn--solid{% else %}btn--line{% endif %}" href="{{ a.url | relative_url }}">{{ a.label }}</a>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
 </section>
 
-<div class="product-body">
-  <aside class="facts">
-    <dl>
-      <div><dt class="mono">종류</dt><dd>{{ p.kind }}</dd></div>
-      {%- for f in page.facts -%}
-      <div><dt class="mono">{{ f.label }}</dt><dd>{% if f.url %}<a href="{{ f.url | relative_url }}">{{ f.text }}{% if f.url contains '://' %} ↗{% endif %}</a>{% else %}{{ f.text }}{% endif %}</dd></div>
-      {%- endfor -%}
-      <div><dt class="mono">문서</dt><dd class="facts__docs">
-        {%- for d in p.docs -%}
-          <span>{% if d.url %}<a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }} —{% for l in d.links %} <a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% unless forloop.last %} ·{% endunless %}{% endfor %}{% endif %}</span>
-        {%- endfor -%}
-      </dd></div>
-      <div><dt class="mono">문의</dt><dd><a href="mailto:{{ site.data.products.support.contact }}">{{ site.data.products.support.contact }}</a></dd></div>
-    </dl>
-  </aside>
+{%- if lead.size > 1 -%}
+<p class="note">{{ lead[1] | strip }}
+{%- endif -%}
 
-  <article class="product-text">
-    <div class="lead">{{ parts[0] }}</div>
-    {%- for part in parts offset: 1 -%}<h2{{ part }}{%- endfor -%}
-  </article>
+{%- if parts.size > 1 -%}
+<div class="panel product-text">
+  {%- for part in parts offset: 1 -%}<h2{{ part }}{%- endfor -%}
 </div>
+{%- endif -%}
+
+<section class="docs" aria-labelledby="docs-title">
+  <h2 id="docs-title" class="visually-hidden">문서</h2>
+  {%- for d in p.docs -%}
+  <div class="doc-card">
+    <h3>{{ d.title }}</h3>
+    <div class="doc-card__links">
+      {%- if d.url -%}
+        <a class="btn btn--light btn--sm" href="{{ d.url | relative_url }}">열기</a>
+      {%- else -%}
+        {%- for l in d.links -%}<a class="btn {% if forloop.first %}btn--light{% else %}btn--ghost{% endif %} btn--sm" href="{{ l.url | relative_url }}">{{ l.label }}</a>{%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  {%- endfor -%}
+</section>

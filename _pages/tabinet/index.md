@@ -4,6 +4,9 @@ permalink: /tabinet/
 layout: product
 product: tabinet
 author_profile: false
+actions:
+  - label: "지원"
+    url: /tabinet/support/
 ---
 
 열려 있는 탭을 **이름과 색이 있는 그룹으로 저장**하고, 필요할 때 그 묶음으로 되돌아가는 Chrome 확장입니다.
