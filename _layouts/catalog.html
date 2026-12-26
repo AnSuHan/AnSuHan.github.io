@@ -14,7 +14,7 @@ body_class: page-home
 <div class="tiles">
   {%- for key in site.data.catalog.order -%}
   {%- assign p = site.data.catalog.items[key] -%}
-  <article class="tile{% if p.wide %} tile--wide{% endif %}{% if p.dark %} tile--dark{% endif %}" style="--p: {{ p.color }}; --p-ink: {{ p.ink }}; --p-light: {{ p.light }};">
+  <article class="tile{% if p.wide %} tile--wide{% endif %}{% if p.full %} tile--full{% endif %}{% if p.dark %} tile--dark{% endif %}" style="--p: {{ p.color }}; --p-ink: {{ p.ink }}; --p-light: {{ p.light }};">
     {% include site/art.html name=p.art %}
     <div class="tile__top">
       <span class="tile__kind">{{ p.kind }}</span>
