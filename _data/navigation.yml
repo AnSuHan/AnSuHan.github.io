@@ -6,5 +6,7 @@ main:
     url: /slitherlink/
   - title: "KeyFlux"
     url: /keyflux/
+  - title: "noti-bridge"
+    url: /noti-bridge/
   - title: "문의"
     url: /legal/contact/

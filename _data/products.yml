@@ -85,3 +85,42 @@ support:
   response_days: 7        # 영업일 기준
   developer: "안수한"
   developer_en: "An Suhan"
+
+noti-bridge:
+  name: "noti-bridge"
+  name_en: "noti-bridge"
+  kind: "android + windows-desktop (+ macOS, iOS 수신 전용)"
+  package: "com.notibridge.app"
+  repo: "https://github.com/AnSuHan/noti-bridge"
+  contact: "glorygem195@gmail.com"
+  effective: "2026-12-26"
+  accounts: true          # 이메일·Google 로그인(선택) → 계정 삭제 페이지 필수
+  ads: "none"
+  collects:               # 개발자 쪽(Firebase)에 저장되는 것. 로그인한 경우만
+    - item_ko: "이메일 주소"
+      item_en: "Email address"
+      purpose_ko: "계정 생성·로그인·비밀번호 재설정"
+      purpose_en: "Create your account, sign you in, reset your password"
+    - item_ko: "계정 식별자(Firebase 사용자 ID, 연결한 Google 계정 ID, 표시 이름)"
+      item_en: "Account identifiers (Firebase user ID, linked Google account ID, display name)"
+      purpose_ko: "기기 목록과 필터를 계정에 연결"
+      purpose_en: "Link your device list and filters to your account"
+    - item_ko: "기기 목록(기기 공개 키, 이름, 운영체제, 앱 버전, 마지막 동기화 시각)"
+      item_en: "Device list (device public key, name, OS, app version, last sync time)"
+      purpose_ko: "같은 계정의 기기를 보여 주기"
+      purpose_en: "Show the devices signed in to your account"
+    - item_ko: "필터(앱 이름·앱 ID, 키워드)"
+      item_en: "Filters (app names and IDs, keywords)"
+      purpose_ko: "기기끼리 같은 필터 쓰기"
+      purpose_en: "Use the same filters on all your devices"
+  third_party:
+    - "Firebase Authentication — 계정 인증 (로그인한 경우)"
+    - "Cloud Firestore(서울) — 기기 목록·필터 (로그인한 경우)"
+    - "n0 공개 릴레이·주소 조회 — 기기 공개 키·IP 주소만, 알림 내용은 종단 간 암호화"
+  local_only: "알림 내용·답장·앱 아이콘(기기 DB, 암호화, 알림 24시간 보관), 페어링, 앱별 규칙"
+  e2e: "알림 내용과 답장은 사용자가 페어링한 기기끼리만 종단 간 암호화로 오간다(iroh QUIC)"
+  deletion: "앱 설정의 계정 > 계정 삭제(Android·Windows·macOS) → Firestore 데이터와 계정 삭제. 앱이 없으면 이메일 요청."
+  store_urls:             # Play Console · Partner Center 에 넣는 주소
+    privacy: "https://ansuhan.github.io/noti-bridge/privacy/"
+    account_deletion: "https://ansuhan.github.io/noti-bridge/account-deletion/"
+    support: "https://ansuhan.github.io/noti-bridge/support/"

@@ -6,7 +6,7 @@
 # color: 제품 블록 바탕색, ink: 그 위 글자색, light: 어두운 바탕 위에서 쓰는 밝은 제품색.
 # dark: 판 색이 어두우면 true(밝은 제품색으로 강조). wide: 첫 화면에서 넓은 칸(12칸 중 7칸)을 차지하면 true. art: 블록 그림(_includes/site/art.html).
 
-order: [tabinet, slitherlink, ash-update, keyflux]
+order: [tabinet, slitherlink, ash-update, keyflux, noti-bridge]
 
 items:
   tabinet:
@@ -95,3 +95,25 @@ items:
           - { label: "한국어", url: /keyflux/terms/ko/ }
       - title: "지원"
         url: /keyflux/support/
+
+  noti-bridge:
+    name: "noti-bridge"
+    name_en: "noti-bridge"
+    url: /noti-bridge/
+    kind: "Android 앱 · Windows 프로그램"
+    summary: "폰과 PC 의 알림을 맞추는 앱. 한쪽에서 지우면 양쪽에서 사라집니다"
+    color: "#0E7C86"
+    ink: "#FFFFFF"
+    light: "#7FD8DF"
+    wide: false
+    full: true          # 다섯 번째 블록이라 한 줄을 다 쓴다
+    art: bridge
+    docs:
+      - title: "개인정보처리방침"
+        links:
+          - { label: "English", url: /noti-bridge/privacy/ }
+          - { label: "한국어", url: /noti-bridge/privacy/ko/ }
+      - title: "계정 및 데이터 삭제"
+        url: /noti-bridge/account-deletion/
+      - title: "지원"
+        url: /noti-bridge/support/
