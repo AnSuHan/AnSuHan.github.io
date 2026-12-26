@@ -31,7 +31,7 @@ updated: "2026-09-01"
 | 항목 | 처리 |
 |---|---|
 | 계정(이메일·인증 정보) | 즉시 삭제 |
-| 퍼즐 진행 상황 | 즉시 삭제 |
+| 퍼즐 완료 기록 | 즉시 삭제 |
 | 기기에 저장된 설정·캐시 | 앱을 삭제하면 함께 제거 |
 | 익명 통계(개인 식별 불가) | 파이어베이스 애널리틱스 기본 보관 기간 후 자동 삭제 |
 
@@ -40,5 +40,5 @@ updated: "2026-09-01"
 To delete your Slitherlink account and all associated data, open the app, sign in, and choose
 **탈퇴하기 (Withdraw)** on the account screen; you may be asked to sign in again for security. If you have
 already uninstalled the app, email **glorygem195@gmail.com** from your registered address with the subject
-“Slitherlink account deletion”. Your account, email address and saved progress are deleted within 7 days.
+“Slitherlink account deletion”. Your account, email address and completion record are deleted within 7 days.
 Anonymous usage statistics are removed automatically after Firebase Analytics' standard retention period.

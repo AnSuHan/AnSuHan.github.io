@@ -9,7 +9,7 @@ lang: en
 alt_lang: /slitherlink/privacy/ko/
 alt_lang_label: "한국어"
 effective_date: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-26"
 ---
 
 {% include doc-meta.html %}
@@ -22,14 +22,15 @@ Package: `slitherlink.com.puzzle.glorygem.slitherlink_project`
 | Data | Purpose | When |
 |---|---|---|
 | Email address | Create your account, sign you in, reset your password | Only if you sign up |
-| Account identifier | Link your saved progress to your account | Only if you sign up |
-| Puzzle progress | Restore your progress on any device you sign in to | Only if you sign up |
+| Account identifier | Link your completion record to your account | Only if you sign up |
+| Puzzle completion record (how many puzzles you solved for each shape and size) | Show your completion record on any device where you sign in to the same account | Only if you sign up |
 | App usage data | Understand which screens and features are used, so the app can be improved | Always, while the app runs |
 | Advertising data (advertising ID, device and app information, IP address, ad interactions) | Show a rewarded ad before a hint, and measure it | Only when you ask for a hint on Android or iOS |
 | Crash reports (error details and stack trace, device model, OS and app version, installation identifier) | Find and fix crashes | Only when the Android or iOS app crashes or hits an error |
 
-Settings and cached progress are kept on your device only and are never uploaded. You can play without an
-account; in that case no email address or progress is stored on a server.
+Puzzles in progress and your settings are kept on your device only. They are never uploaded and do not move
+to other devices. You can play without an account; in that case no email address or completion record is
+stored on a server.
 
 ## 2. Processors
 
@@ -38,7 +39,7 @@ The app uses Google Firebase.
 | Processor | Service |
 |---|---|
 | Google LLC (Firebase Authentication) | Account sign-in |
-| Google LLC (Cloud Firestore) | Storing progress |
+| Google LLC (Cloud Firestore) | Storing your completion record |
 | Google LLC (Firebase Analytics) | Usage statistics |
 | Google LLC (Google AdMob) | Rewarded ads shown before a hint |
 | Google LLC (Firebase Crashlytics) | Crash reports |
@@ -57,17 +58,17 @@ To provide the services above, your data may be transferred outside the Republic
 |---|---|
 | Recipient | Google LLC (operator of Firebase) |
 | Countries | The United States and other countries where Google operates data centres |
-| Data transferred | Email address, account identifier, puzzle progress, app usage data, advertising data, crash reports |
-| Purpose | Account authentication, saving and restoring progress, usage statistics, showing ads, crash analysis |
+| Data transferred | Email address, account identifier, puzzle completion record, app usage data, advertising data, crash reports |
+| Purpose | Account authentication, saving your completion record, usage statistics, showing ads, crash analysis |
 | Method | Transferred over encrypted connections while you use the app |
 | Retention | Until you delete your account (usage statistics: Firebase's default retention period) |
 
 If you prefer not to have your data transferred, you can play without signing in, or delete your account.
-In that case progress cannot be saved to or restored from an account.
+In that case your completion record stays on this device only.
 
 ## 4. Retention and destruction
 
-- Account data and progress are kept **until you delete your account**, and are deleted at that moment.
+- Account data and completion records are kept **until you delete your account**, and are deleted at that moment.
 - If you request deletion by email, we delete the data within **7 days** of verifying your request.
 - Electronic records are deleted in a way that cannot be recovered.
 - Usage statistics are not personally identifiable and are removed automatically after Firebase Analytics'
@@ -76,8 +77,8 @@ In that case progress cannot be saved to or restored from an account.
 ## 5. Deleting your account and data
 
 In the app, sign in and open the account screen (where the sign-out button is), then choose
-**탈퇴하기 (Withdraw)**. For security you may be asked to sign in again first. Deleting removes your saved
-progress and your account permanently. If you have already uninstalled the app, email
+**탈퇴하기 (Withdraw)**. For security you may be asked to sign in again first. Deleting removes your completion
+record and your account permanently. If you have already uninstalled the app, email
 **glorygem195@gmail.com** from your account address and we will delete it within 7 days.
 Details: [/slitherlink/account-deletion/](/slitherlink/account-deletion/)
 
