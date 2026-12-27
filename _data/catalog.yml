@@ -113,6 +113,10 @@ items:
         links:
           - { label: "English", url: /noti-bridge/privacy/ }
           - { label: "한국어", url: /noti-bridge/privacy/ko/ }
+      - title: "이용약관"
+        links:
+          - { label: "English", url: /noti-bridge/terms/ }
+          - { label: "한국어", url: /noti-bridge/terms/ko/ }
       - title: "계정 및 데이터 삭제"
         url: /noti-bridge/account-deletion/
       - title: "지원"
